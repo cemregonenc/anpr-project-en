@@ -4,7 +4,7 @@ Model weights are **not** on GitHub (`*.pt` is ignored). Keep them in Google Dri
 
 | File | What | Result |
 |---|---|---|
-| `models/plate_best.pt` | plate_v1 – YOLOv8n plate detector | mAP50 0.818 (test) |
+| `models/plate_best.pt` | plate_v2b – YOLOv8n plate detector (Week 5, Turkish sets + Open Images + old set) | mAP50 0.930 (merged test), 0.777 (hard test) |
 | `models/cls_best.pt` | cls_v1 – YOLOv8n-cls vehicle type (car, suv, van, truck, bus, motorbike) | top-1 0.937 |
 
 Vehicles are found with the COCO-pretrained `yolov8n.pt` (downloads automatically).
