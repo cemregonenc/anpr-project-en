@@ -6,8 +6,8 @@ Legend: [x] done · [ ] still to do (needs a run in Colab / filming a video)
 **Doğukan Yeni – Vision**
 - [x] Script to merge datasets into one plate-only set: `models/merge_datasets.py`
 - [x] Notebook that downloads Turkish plate sets (Roboflow) + Open Images hard cases and retrains with augmentation: `models/week5_data_and_retrain.ipynb`
-- [ ] Run it (needs a free Roboflow API key) → plate_v2
-- [ ] Old vs new mAP on the same test sets → `docs/experiments.md` (notebook prints the rows)
+- [x] Run it (needs a free Roboflow API key) → plate_v2
+- [x] Old vs new mAP on the same test sets → `docs/experiments.md` (notebook prints the rows)
 
 **Cemre Gönenç – Builder**
 - [x] Build a bigger OCR test set from character labels: `ocr/build_text_testset.py`
