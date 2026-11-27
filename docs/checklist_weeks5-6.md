@@ -20,7 +20,7 @@ Legend: [x] done · [ ] still to do (needs a run in Colab / filming a video)
 
 ## Week 6 – Video support
 **Doğukan Yeni – Vision**
-- [] Tracking with ByteTrack, every 3rd frame: `app/video_pipeline.py`, tuned tracker `app/bytetrack_anpr.yaml`
+- [ ] Tracking with ByteTrack, every 3rd frame: `app/video_pipeline.py`, tuned tracker `app/bytetrack_anpr.yaml`
 
 **Cemre Gönenç – Builder**
 - [x] Plate voting over frames (valid pattern first, then total confidence): `ocr/plate_vote.py`
