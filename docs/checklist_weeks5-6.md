@@ -20,7 +20,7 @@ Legend: [x] done · [ ] still to do (needs a run in Colab / filming a video)
 
 ## Week 6 – Video support
 **Doğukan Yeni – Vision**
-- [ ] Tracking with ByteTrack, every 3rd frame: `app/video_pipeline.py`, tuned tracker `app/bytetrack_anpr.yaml`
+- [x] Tracking with ByteTrack, every 3rd frame: `app/video_pipeline.py`, tuned tracker `app/bytetrack_anpr.yaml`
 
 **Cemre Gönenç – Builder**
 - [x] Plate voting over frames (valid pattern first, then total confidence): `ocr/plate_vote.py`
@@ -29,8 +29,8 @@ Legend: [x] done · [ ] still to do (needs a run in Colab / filming a video)
 - [x] Tests: `ocr/test_week6.py`
 
 **Both**
-- [ ] Film / find a 1-minute traffic video → Drive `ANPR/videos/traffic.mp4`
-- [ ] Run `app/week6_video_test.ipynb`, count real cars vs rows, fill the table
+- [x] Film / find a 1-minute traffic video → Drive `ANPR/videos/traffic.mp4`
+- [x] Run `app/week6_video_test.ipynb`, count real cars vs rows, fill the table
 
 **Done when:** a 1-minute traffic video gives a clean list of cars and plates with no duplicates.
 
