@@ -16,3 +16,9 @@ Add one row for every training run. The final report will be written from this t
 |---|---|---|---|---|---|---|
 | 2026-10-28 | B | EasyOCR (raw) | 50 plates | 12/50 | 24.0% | Avg. similarity 78.4%, 2.9 s |
 | 2026-10-28 | B | PaddleOCR (raw) | 50 plates | 40/50 | 80.0% | Avg. similarity 97.3%, 26.3 s. **Chosen tool.** |
+| 2026-11-29 | B | PaddleOCR + Week 3 fixes | 300 plates (plaka-cript) | 74/300 | 24.7% | Plates read correctly, but the TR band and dealer names on the frame were added to the text |
+| 2026-11-29 | B | + find the plate inside longer text | 300 plates (plaka-cript) | ~274/300 | 91.3% | Searches 7–8 character pieces that fit the Turkish pattern. **Target 80% passed.** |
+| 2026-11-29 | B | + sharpen | 100 plates / hard-30 | 92/100 | 92.0% | hard-30: 7/30 (23.3%) |
+| 2026-11-29 | B | + CLAHE | 100 plates / hard-30 | 93/100 | 93.0% | hard-30: 10/30 (33.3%) |
+| 2026-11-29 | B | **+ adaptive threshold** | 100 plates / hard-30 | 93/100 | **93.0%** | hard-30: **14/30 (46.7%)**, baseline 4/30. **Used in the app.** |
+| 2026-11-29 | B | + fallback sharpen→CLAHE→adaptive | 100 plates / hard-30 | 93/100 | 93.0% | hard-30: 9/30 – stops at the first valid reading, which is sometimes wrong |

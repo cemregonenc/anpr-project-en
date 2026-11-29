@@ -84,7 +84,8 @@ class ANPRPipeline:
         if use_ocr:
             try:
                 from plate_reader import PlateReader
-                self.reader = PlateReader(gray=True, scale=2.0, fix=True)
+                # Week 5 winner: adaptive threshold (93/100 plates, hard-30 4 -> 14)
+                self.reader = PlateReader(gray=True, scale=2.0, fix=True, enhance="adaptive")
             except Exception as e:  # PaddleOCR not installed / failed to load
                 self.warnings.append(f"OCR off: {e}")
 

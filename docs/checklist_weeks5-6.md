@@ -13,8 +13,8 @@ Legend: [x] done · [ ] still to do (needs a run in Colab / filming a video)
 - [x] Build a bigger OCR test set from character labels: `ocr/build_text_testset.py`
 - [x] Sharpening, CLAHE, Otsu and adaptive thresholding + "fallback only when the pattern fails": `ocr/plate_reader.py`
 - [x] Tests: `ocr/test_week5.py`
-- [ ] Run `ocr/week5_hard_plates.ipynb` → accuracy on the bigger set, hard-30 set saved to Drive `ANPR/hard_plates/`
-- [ ] Put the best setting into `app/pipeline.py`
+- [x] Run `ocr/week5_hard_plates.ipynb` → **91.3% on 300 plates** (after the TR / dealer-name fix; 24.7% before), hard-30 saved to Drive `ANPR/hard_plates/`
+- [x] Best setting in `app/pipeline.py`: **adaptive threshold** (93/100, hard-30 4 → 14)
 
 **Done when:** mAP ≥ 0.75 (plate_v1 already 0.818) and OCR ≥ 80% (measure on the bigger set).
 
