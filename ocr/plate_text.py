@@ -75,23 +75,25 @@ def _candidates(t):
 def fix_plate(text):
     """Return (best_text, valid).
 
-    Tries every valid layout, fixes O->0, I->1, S->5 ... only where the
-    position needs a digit (and the reverse where it needs a letter), and
-    keeps the reading that needs the fewest changes. If nothing fits, it
-    also tries dropping one extra character at the start or end (frame
-    edges, stickers). If still nothing fits, returns the cleaned text with
-    valid=False.
+    Turkish plates are 7 or 8 characters long, but OCR often reads more than the
+    plate: the 'TR' on the blue band, the dealer name on the plate frame
+    ("34DSA928TRALMOTORS"), stickers. So we look at every 7- and 8-character
+    piece of the cleaned text, fix O->0, I->1, S->5 ... only where the position
+    needs a digit (and the reverse where it needs a letter), and keep the piece
+    that fits the plate pattern with the fewest changes (ties: the longer piece,
+    then the earlier one). If nothing fits, returns the cleaned text with valid=False.
     """
     t = basic_clean(text)
-    tries = [t]
-    if len(t) > 7:
-        tries += [t[1:], t[:-1]]
     best = None
-    for i, s in enumerate(tries):
-        for cand, changes in _candidates(s):
-            score = changes + (1 if i else 0)        # dropping a char costs 1
-            if best is None or score < best[1]:
-                best = (cand, score)
+    for length in (8, 7):
+        for start in range(0, max(len(t) - length, 0) + 1):
+            piece = t[start:start + length]
+            if len(piece) != length:
+                continue
+            for cand, changes in _candidates(piece):
+                key = (changes, -length, start)
+                if best is None or key < best[1]:
+                    best = (cand, key)
     if best:
         return best[0], True
     return t, False

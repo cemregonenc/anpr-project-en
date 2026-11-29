@@ -44,6 +44,26 @@ def test_extra_char_dropped():
     assert fix_plate("34PBL657|") == ("34PBL657", True)
 
 
+def test_dealer_frame_and_tr_text_removed():
+    # real PaddleOCR readings from the week 5 test set (plaka-cript)
+    cases = {
+        "16ASC745YIGITRTR": "16ASC745",
+        "34DSA928TRALMOTORS": "34DSA928",
+        "41ACY752TRHTMOTORS": "41ACY752",
+        "41KV152TRAUTOPIAEGEOTO": "41KV152",
+        "10SA866TRYOCE": "10SA866",
+        "16ASB392TR": "16ASB392",
+        "35BDS347PEKAUTO": "35BDS347",
+        "25LY588ILDIRIMLAROTR": "25LY588",
+        "06ET0598VIBAR": "06ET0598",
+        "54NB496TRTAXIMMOTO": "54NB496",
+        "34FR1619TIBETOTO": "34FR1619",
+        "AUTOPIA 34 PBL 657": "34PBL657",      # dealer name before the plate
+    }
+    for raw, want in cases.items():
+        assert fix_plate(raw) == (want, True), (raw, fix_plate(raw))
+
+
 def test_invalid_stays_invalid():
     assert fix_plate("HELLO")[1] is False
     assert fix_plate("")[1] is False
