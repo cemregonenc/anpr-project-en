@@ -20,14 +20,14 @@ Legend: [x] done · [ ] still to do (needs a run in Colab / a photo shoot / the 
 **Doğukan Yeni – Vision**
 - [x] Script that crops plates from any image: `models/crop_plates.py`
 - [x] Run it on the 20 new images → Drive `ANPR/auto_crops/` (`models/week3_plate_crops.ipynb`, step 2)
-- [ ] Optional: plate recall is 0.73 → try yolov8s / more epochs (notebook step 3)
+- [x] Optional: plate recall is 0.73 → done in Week 5 instead: plate_v2b (more Turkish data + augmentation), hard-test recall 0.61 → 0.72
 
 **Cemre Gönenç – Builder**
 - [x] OCR cleanup: grayscale, 2x enlarge, remove symbols (`ocr/plate_reader.py`)
 - [x] Fix common mistakes by position: O→0, I→1, S→5 … (`ocr/plate_text.py`)
 - [x] Check against the plate pattern – **Turkish format** (2 digits + 1–3 letters + 2–5 digits) instead of "ABC-123"
 - [x] Unit tests (`ocr/test_plate_text.py`)
-- [ ] Run `ocr/week3_ocr_cleanup.ipynb` → accuracy of each cleanup step
+- [x] ~~Run `ocr/week3_ocr_cleanup.ipynb`~~ → covered by Week 5: the same cleanup steps were measured on a 6x bigger set (`ocr/week5_hard_plates.ipynb`): 24.7% → 91.3% → 93% (`docs/experiments.md`)
 - [ ] Label the auto crops and measure accuracy on real crops (notebook step 4)
 
 **Done when:** OCR ≥ 70% — baseline is already 80% on the hand crops; confirm on real crops.
@@ -40,8 +40,8 @@ Legend: [x] done · [ ] still to do (needs a run in Colab / a photo shoot / the 
 - [x] Streamlit app `app/app.py`: upload button, image with boxes, results table, CSV download, SQLite save
 
 **Both**
-- [ ] Test on 10 never-seen images → `docs/week4_test_log.md`
+- [x] Test on 10 never-seen images → `docs/week4_test_log.md` (plates 10/13 correct, 0 wrong readings; types 16/35)
 - [ ] 10-minute demo: 3 slides + live app → `docs/demo_plan.md`
-- [ ] Each writes 3 failures → `docs/phase2_todo.md`
+- [x] Each writes 3 failures → `docs/phase2_todo.md` (both confirmed against the 10-image test)
 
 **Milestone:** MVP review with supervisor. **Done when:** upload a photo and see vehicle type and plate text on screen.

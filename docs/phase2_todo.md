@@ -9,9 +9,10 @@ Confirm or replace each item after the 10-image test (`docs/week4_test_log.md`).
 
 
 ## Cemre Gönenç – Builder
-1. **Blurry / dark plates** are read wrong even after cleanup. → Week 5: try sharpening and thresholding, build a 30-image "hard plates" set.
-2. **Two-line and non-standard plates** (and foreign plates in the dataset) do not fit the Turkish pattern. → handle two-line layout, mark foreign plates as "unknown format" instead of forcing a fix.
-3. **Plate crop edges** (frame, TR band, stickers) add extra characters. → tune crop padding with Doğukan, keep the "drop one extra character" rule only when the pattern then fits.
+Checked against the 10-image test (`docs/week4_test_log.md`): 10/13 plates read correctly, **0 wrong readings** – every miss was "found but no text".
+1. **Small or motion-blurred plates are not read** – confirmed: 2 of the 3 misses (test_01: small Renault plate far away; test_04: Mini, motion blur). Week 5 adaptive threshold raised hard-30 from 4/30 to 14/30, but this is still the main OCR failure. → upscale small crops more (3–4x) before OCR; try a super-resolution step; add a "plate seen but unreadable" label in the app instead of an empty cell.
+2. **Two-line motorbike plates** – confirmed: test_10 motorbike plate not read, while the two-line car plate in test_08 was read correctly. Motorbike plates are smaller and square, so the two rows are tiny. → crop each row separately and read them one by one; add motorbike plates to the hard-30 set (with Doğukan's motorbike plate images).
+3. **Replaced – old item 3 is fixed.** Frame text (TR band, dealer names) used to be added to the plate; Week 5 fix "find the plate inside longer text" took the 300-plate set from 24.7% to 91.3%, and the 10-image test had 0 wrong readings. **New item 3: cars without a readable plate are counted more than once in video** – in the Week 6 main video 42 rows vs ~22 real cars: tracks that break (truck passing in front) can only be merged when a plate was read. → merge broken tracks by position/time and vehicle type as well, not only by plate.
 
 ## Progress (Weeks 5–6)
 - Vision 1 (small plates): more Turkish plates + Open Images hard cases + augmentation → `models/week5_data_and_retrain.ipynb`

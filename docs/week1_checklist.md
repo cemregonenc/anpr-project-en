@@ -2,7 +2,7 @@
 
 ## Cemre Gönenç – Builder
 - [x] GitHub repo created with folders: data/ models/ ocr/ app/ docs/
-- [ ] Doğukan added as a collaborator
+- [x] Doğukan added as a collaborator
 - [x] Colab notebook running with GPU (`!nvidia-smi` works)
 - [x] Google Drive mounted, `ANPR/` folder created
 - [x] OpenCV basics practiced: open, crop, grayscale, resize
@@ -12,11 +12,11 @@
 **Plate set mix:** 30 clear, 6 blurry, 5 small, 3 flipped (fixed), 2 angled, 1 dark, 1 two-line, 1 yellow, 1 sticker.
 
 ## Doğukan Yeni – Vision
-- [ ] Images uploaded to Roboflow; every label checked (tight boxes, same class names, no unlabeled images)
-- [ ] Missing plates labeled
-- [ ] Classes fixed: car, suv, van, truck, bus, motorbike, plate
-- [ ] Exported in YOLOv8 format with a 70/20/10 split
-- [ ] Table of images per class (flag any class with fewer than 100)
+- [x] Images uploaded to Roboflow; every label checked (tight boxes, same class names, no unlabeled images)
+- [x] Missing plates labeled
+- [x] Classes fixed: car, suv, van, truck, bus, motorbike, plate
+- [x] Exported in YOLOv8 format with a 70/20/10 split
+- [x] Table of images per class (flag any class with fewer than 100)
 
 ### Notes for Friday
 - The Roboflow export contains non-Turkish (Persian) plates. Decide: keep them for detection, or remove? (OCR test set uses Turkish plates only.)
