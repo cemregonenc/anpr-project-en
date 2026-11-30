@@ -7,8 +7,8 @@ Legend: [x] done · [ ] still to do (needs a run in Colab / a photo shoot / the 
 - [x] Plate detector trained (plate_v1, YOLOv8n, 50 epochs): mAP50 0.80 val / 0.818 test
 - [x] Vehicle-type classifier trained (cls_v1, YOLOv8n-cls, 30 epochs): top-1 0.937
 - [x] Results logged in `docs/experiments.md`, class table in `docs/table.md`
-- [ ] `plate_best.pt` and `cls_best.pt` copied to Drive `ANPR/models/`
-- [ ] Test on 20 new images, save good/bad screenshots → `models/week3_plate_crops.ipynb`, step 1
+- [x] `plate_best.pt` and `cls_best.pt` copied to Drive `ANPR/models/`
+- [x] Test on 20 new images, save good/bad screenshots → `models/week3_plate_crops.ipynb`, step 1
 
 **Cemre Gönenç – Builder**
 - [x] 50 plate crops run through EasyOCR and PaddleOCR (`ocr/week2_ocr_compare.ipynb`)
@@ -19,7 +19,7 @@ Legend: [x] done · [ ] still to do (needs a run in Colab / a photo shoot / the 
 ## Week 3 – Improve OCR + connect
 **Doğukan Yeni – Vision**
 - [x] Script that crops plates from any image: `models/crop_plates.py`
-- [ ] Run it on the 20 new images → Drive `ANPR/auto_crops/` (`models/week3_plate_crops.ipynb`, step 2)
+- [x] Run it on the 20 new images → Drive `ANPR/auto_crops/` (`models/week3_plate_crops.ipynb`, step 2)
 - [ ] Optional: plate recall is 0.73 → try yolov8s / more epochs (notebook step 3)
 
 **Cemre Gönenç – Builder**
