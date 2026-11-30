@@ -23,3 +23,4 @@ Add one row for every training run. The final report will be written from this t
 | 2026-11-29 | B | + CLAHE | 100 plates / hard-30 | 93/100 | 93.0% | hard-30: 10/30 (33.3%) |
 | 2026-11-29 | B | **+ adaptive threshold** | 100 plates / hard-30 | 93/100 | **93.0%** | hard-30: **14/30 (46.7%)**, baseline 4/30. **Used in the app.** |
 | 2026-11-29 | B | + fallback sharpen→CLAHE→adaptive | 100 plates / hard-30 | 93/100 | 93.0% | hard-30: 9/30 – stops at the first valid reading, which is sometimes wrong |
+| 2026-11-30 | B | PaddleOCR + adaptive (app setting) | 49 readable **real auto-crops** from plate_v2b (74 crops, new street photos) | 34/49 | 69.4% | 6 wrong text, 9 no valid text. Detector precision 72/74 (2 lamps). Unreadable/partial crops: 0/23 got a fake plate. Lower than 93% on plaka-cript: real crops are small (often < 120 px wide) and tightly cut. |

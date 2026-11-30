@@ -70,6 +70,7 @@ class VideoANPR:
         seen = defaultdict(lambda: {"frames": 0, "first": None, "last": None, "conf": []})
         type_runs = Counter()
         label = {}
+        snaps, snap_area = {}, Counter()       # best (largest) view of each car for the database
         self.track_model = self._new_tracker_model()
         last_draw = ([], {})
 
@@ -91,6 +92,11 @@ class VideoANPR:
                 s["first"] = t if s["first"] is None else s["first"]
                 s["last"] = t
                 s["conf"].append(v["confidence"])
+                x1, y1, x2, y2 = v["box"]
+                area = (x2 - x1) * (y2 - y1)
+                if area > snap_area[v["track_id"]]:
+                    snap_area[v["track_id"]] = area
+                    snaps[v["track_id"]] = frame[max(0, y1):y2, max(0, x1):x2].copy()
                 if type_runs[v["track_id"]] < self.type_checks:
                     vtype, tconf = self.pipe.classify_type(frame, v)
                     types[v["track_id"]][vtype] += tconf if tconf is not None else v["confidence"]
@@ -110,7 +116,10 @@ class VideoANPR:
             if out_video:
                 if writer is None:
                     h, w = frame.shape[:2]
-                    writer = cv2.VideoWriter(out_video, cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
+                    # H.264 ("avc1") plays in the browser; fall back to mp4v where it is not available
+                    writer = cv2.VideoWriter(out_video, cv2.VideoWriter_fourcc(*"avc1"), fps, (w, h))
+                    if not writer.isOpened():
+                        writer = cv2.VideoWriter(out_video, cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
                 writer.write(self._draw(frame, last_draw))
             if progress and total:
                 progress(min(1.0, (i + 1) / total))
@@ -130,7 +139,8 @@ class VideoANPR:
                          "ocr_confidence": b["confidence"],
                          "confidence": round(sum(s["conf"]) / len(s["conf"]), 3),
                          "frames_seen": s["frames"],
-                         "first_seen_s": round(s["first"], 2), "last_seen_s": round(s["last"], 2)})
+                         "first_seen_s": round(s["first"], 2), "last_seen_s": round(s["last"], 2),
+                         "snapshot": snaps.get(tid)})
         return dedupe_tracks(rows)
 
     @staticmethod
@@ -139,12 +149,17 @@ class VideoANPR:
         out = frame.copy()
         for v in vehicles:
             x1, y1, x2, y2 = v["box"]
-            cv2.rectangle(out, (x1, y1), (x2, y2), (60, 180, 75), 2)
-            cv2.putText(out, label.get(v["track_id"], ""), (x1, max(18, y1 - 6)),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.6, (60, 180, 75), 2)
+            lw = max(1, out.shape[1] // 700)
+            cv2.rectangle(out, (x1, y1), (x2, y2), (228, 230, 232), lw, cv2.LINE_AA)
+            txt = label.get(v["track_id"], "")
+            sc = max(0.5, min(1.2, out.shape[1] / 1600))
+            (tw, th), _ = cv2.getTextSize(txt, cv2.FONT_HERSHEY_DUPLEX, sc, lw)
+            ty = max(th + 10, y1)
+            cv2.rectangle(out, (x1, ty - th - 10), (x1 + tw + 10, ty), (228, 230, 232), -1)
+            cv2.putText(out, txt, (x1 + 5, ty - 5), cv2.FONT_HERSHEY_DUPLEX, sc, (18, 18, 20), lw, cv2.LINE_AA)
             if v.get("plate_box"):
                 a, b, c, d = v["plate_box"]
-                cv2.rectangle(out, (a, b), (c, d), (0, 140, 255), 2)
+                cv2.rectangle(out, (a, b), (c, d), (106, 169, 200), lw + 1, cv2.LINE_AA)
         return out
 
 

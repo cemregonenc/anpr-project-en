@@ -28,7 +28,7 @@ Legend: [x] done · [ ] still to do (needs a run in Colab / a photo shoot / the 
 - [x] Check against the plate pattern – **Turkish format** (2 digits + 1–3 letters + 2–5 digits) instead of "ABC-123"
 - [x] Unit tests (`ocr/test_plate_text.py`)
 - [x] ~~Run `ocr/week3_ocr_cleanup.ipynb`~~ → covered by Week 5: the same cleanup steps were measured on a 6x bigger set (`ocr/week5_hard_plates.ipynb`): 24.7% → 91.3% → 93% (`docs/experiments.md`)
-- [ ] Label the auto crops and measure accuracy on real crops (notebook step 4)
+- [x] Label the auto crops and measure accuracy on real crops → 74 crops labelled (`data/auto_crops_labels.csv`), OCR **34/49 = 69.4%** on readable ones, detector precision 72/74 (`ocr/week3_real_crops.ipynb`)
 
 **Done when:** OCR ≥ 70% — baseline is already 80% on the hand crops; confirm on real crops.
 
