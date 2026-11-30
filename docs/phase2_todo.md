@@ -3,12 +3,9 @@
 Confirm or replace each item after the 10-image test (`docs/week4_test_log.md`).
 
 ## Doğukan Yeni – Vision
-1. **Small / far plates are missed** – plate recall 0.73 on test. → Week 5: add far/small plate images, try yolov8s or imgsz 960.
-2. **car ↔ van confusion** in the type classifier. → add more borderline van/minivan images, check labels.
-3. **SUV images come from one source** (possible shortcut learning). → add SUVs from other sources and angles, re-check accuracy.
-4. **Type classifier fails on Turkish street cars** – 16/35 correct (46%) vs 93.7% on val. Classic cars (Murat 124, Tofaş, Mercedes W123) and taxis → truck/van. → add Turkish street car crops (classic models, taxis, minibuses) to cls_data and retrain.
-5. **Vehicles cut off at the image edge get random types** (bus, motorbike). → skip type (show "vehicle") when the box touches the image edge or is too small.
-6. **Motorbike plates** are missed by the detector (20-image test) and not read when found (two-line, small). → add motorbike plate images; two-line reading with Cemre.
+1. **Type classifier fails on Turkish street cars** – 10-image test: 16/35 types correct (46%) vs 93.7% on val. Classic cars (Murat 124, Tofaş, Mercedes W123) and taxis → truck/van; car ↔ van confusion; minivan → suv. Confirms the earlier worries (car ↔ van, SUVs from one source): the training crops are mostly South Asian traffic. → add Turkish street car crops (classic models, taxis, minibuses, SUVs from several sources) to cls_data and retrain.
+2. **Vehicles cut off at the image edge get random types** (bus, motorbike, truck). → skip the type (show "vehicle") when the box touches the image edge or is very small.
+3. **Motorbike and small plates** – the 20-image test missed a clearly visible motorbike plate; the 10-image test found one but could not read it (two-line, small). Far/small car plates improved in Week 5 (plate_v2b: hard-test recall 0.61 → 0.72) but are still the weakest case. → add motorbike plate images to the plate set; two-line reading with Cemre.
 
 
 ## Cemre Gönenç – Builder
