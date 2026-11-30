@@ -9,6 +9,7 @@ Add one row for every training run. The final report will be written from this t
 | 2026-10-27 | A | YOLOv8n (detect) | – | 640 | 0.818 | plate_v1 evaluated on test split (no training). P=0.895, R=0.729, mAP50-95=0.44. Consistent with val → no overfitting. Recall is the weak point. |
 | 2026-11-25 | A | YOLOv8n (detect) | 50 | 640 | 0.572 | plate_v2_eskisiz: fine-tuned from plate_v1 on Turkish Roboflow sets + Open Images, WITHOUT old set. Old test 0.572 (v1: 0.815), hard test 0.766 (v1: 0.699). Forgetting on old data → rejected. |
 | 2026-11-27 | A | YOLOv8n (detect) | 50 | 640 | 0.930 | plate_v2b: same as above + old 1,100-image set, augmentation on. Merged test 0.930 (v1: 0.875), old test 0.802 / R 0.746 (v1: 0.815 / 0.729), hard test 0.777 / R 0.718 (v1: 0.699 / 0.610). **Chosen → plate_best.pt.** Colab crashes: resumed at epoch 35 and 41. |
+| 2026-11-30 | A | YOLOv8n (detect) | – | 640 | – | plate_v2b on 20 never-seen Pexels/phone images (day, night, dense traffic). 74 plates found. Night OK. Miss: motorbike plate (kutluer-erdal). Low-conf (<0.5) detections to be checked in auto_crops. |
 
 ## OCR experiments (Builder)
 
