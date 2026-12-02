@@ -22,20 +22,16 @@ All numbers come from `docs/experiments.md`, `docs/week4_test_log.md` and the We
 
 Measured with `models/benchmark_fps.py` (ms per image).
 
-| Step | MacBook Air (Apple arm64, CPU) | Colab T4 GPU |
-|---|---|---|
-| Find vehicles (YOLOv8n) | 53 | |
-| Vehicle type (cls_v1, per photo) | 47 | |
-| Find plates (plate_v2b) | 53 | |
-| Read plates (PaddleOCR, per photo) | 448 | |
-| **Total / images per second** | **600 ms / 1.67** | |
-| Video (traffic2.mp4, 18 s, frame step 3) | | |
+| Step | MacBook Air (Apple arm64, CPU) | Windows laptop (AMD64 CPU, 8 cores) | Colab T4 GPU |
+|---|---|---|---|
+| Find vehicles (YOLOv8n) | 53 | 317 | |
+| Vehicle type (cls_v1, per photo) | 47 | 135 | |
+| Find plates (plate_v2b) | 53 | 306 | |
+| Read plates (PaddleOCR, per photo) | 448 | 1589 | |
+| **Total / images per second** | **600 ms / 1.67** | **2347 ms / 0.43** | |
+| Video (traffic2.mp4, 18 s, frame step 3) | | 153 frames in 258 s = 0.6 processed FPS (0.07x real time), 25 cars | |
 
-Measured on 12 photos with 19 plates. Fill the rest with `python models/benchmark_fps.py --images <photo folder> --video ~/Downloads/traffic2.mp4`
-on the demo laptop and in Colab (paste the printed table).
-
-**Final model choice:** plate_v2b (`plate_best.pt`) – same YOLOv8n size as plate_v1 (same speed) but better on
-every test set except the old one (0.802 vs 0.815). cls_v1 stays (no better classifier trained).
+MacBook: 12 photos with 19 plates. Windows: 10 photos (test_images_week4) with 13 plates. OCR is ~70% of the time on both machines.
 
 ## 3. Five failures and why
 
