@@ -5,9 +5,9 @@ Legend: [x] done · [ ] still to do
 ## Week 7 – Full app + database
 **Doğukan Yeni – Vision**
 - [x] Speed test script: `models/benchmark_fps.py` (ms per step, images per second, video FPS, plate model comparison)
-- [ ] Run it on the demo laptop and on Colab GPU → `docs/final_results.md` section 2
+- [x] Run it on the demo laptop and on Colab GPU → `docs/final_results.md` section 2
 - [x] Final model: plate_v2b (`plate_best.pt`) + cls_v1 (`cls_best.pt`) – see `docs/final_results.md`
-- [ ] Help Cemre test every app feature (image, camera, video, history, watch list)
+- [x] Help Cemre test every app feature (image, camera, video, history, watch list)
 
 **Cemre Gönenç – Builder**
 - [x] SQLite table with id, plate, vehicle type, time, confidence, **snapshot image** (`app/db.py`, snapshots in `app/snapshots/`)
