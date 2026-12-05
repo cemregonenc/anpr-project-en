@@ -27,7 +27,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "ocr"))
 sys.path.insert(0, os.path.join(ROOT, "models"))
 from crop_plates import plate_boxes  # noqa: E402
-from pipeline import COCO_VEHICLES, match_plates  # noqa: E402
+from pipeline import COCO_VEHICLES, match_plates, touches_edge  # noqa: E402
 from plate_text import format_plate  # noqa: E402
 from plate_vote import Voter, dedupe_tracks  # noqa: E402
 
@@ -99,8 +99,13 @@ class VideoANPR:
                     snaps[v["track_id"]] = frame[max(0, y1):y2, max(0, x1):x2].copy()
                 if type_runs[v["track_id"]] < self.type_checks:
                     vtype, tconf = self.pipe.classify_type(frame, v)
-                    types[v["track_id"]][vtype] += tconf if tconf is not None else v["confidence"]
-                    type_runs[v["track_id"]] += 1
+                    if touches_edge(v["box"], frame.shape):
+                        # car entering / leaving the frame: keep COCO's name only as a fallback,
+                        # and save the type checks for frames where the whole car is visible
+                        types[v["track_id"]][vtype] += 0.01
+                    else:
+                        types[v["track_id"]][vtype] += tconf if tconf is not None else v["confidence"]
+                        type_runs[v["track_id"]] += 1
             plates = plate_boxes(self.pipe.plate_model, frame, self.pipe.conf) if self.pipe.plate_model else []
             matched, _ = match_plates(vehicles, plates)
             for vi, pi in matched.items():

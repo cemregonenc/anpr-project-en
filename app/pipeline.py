@@ -7,8 +7,10 @@
 
 Steps (our models, see docs/experiments.md):
     1. Find vehicles      - YOLOv8n pretrained on COCO (car, motorcycle, bus, truck)
-    2. Name the type      - cls_v1  (YOLOv8n-cls: car, suv, van, truck, bus, motorbike)
-    3. Find plates        - plate_v1 (YOLOv8n detect, mAP50 0.82)
+    2. Name the type      - cls_v1  (YOLOv8n-cls: car, suv, van, truck, bus, motorbike),
+                            limited to the types that fit COCO's answer (ALLOWED_TYPES);
+                            vehicles cut off at the image edge keep COCO's name
+    3. Find plates        - plate_v2b (YOLOv8n detect, mAP50 0.93 merged test)
     4. Read the plate     - PaddleOCR + Week 3 cleanup (ocr/plate_reader.py)
     5. Match plate to car - plate centre inside the vehicle box
 
@@ -31,6 +33,41 @@ from crop_plates import pad_box, plate_boxes  # noqa: E402
 
 # COCO class id -> our vehicle name
 COCO_VEHICLES = {2: "car", 3: "motorbike", 5: "bus", 7: "truck"}
+
+# Which of our types the classifier may choose, given COCO's answer.
+# The 10-image test (docs/week4_test_log.md) showed the classifier overruling COCO with
+# impossible answers: a city bus -> truck, taxis and a Tofas -> truck, half a car -> motorbike.
+# COCO is reliable on these four broad classes; cls_v1 only adds the finer split.
+ALLOWED_TYPES = {
+    "car": ("car", "suv", "van"),
+    "truck": ("truck", "van"),
+    "bus": ("bus",),
+    "motorbike": ("motorbike",),
+}
+EDGE_MARGIN = 2  # px: a box this close to the image border is a vehicle cut off by the frame
+
+
+def touches_edge(box, shape, margin=EDGE_MARGIN):
+    """True if the box touches the image border (the vehicle is only partly visible)."""
+    x1, y1, x2, y2 = box
+    h, w = shape[:2]
+    return x1 <= margin or y1 <= margin or x2 >= w - margin or y2 >= h - margin
+
+
+def pick_type(coco_name, names, probs, allowed=ALLOWED_TYPES):
+    """Best classifier type among those allowed for COCO's class.
+
+    names: {index: type name} (the classifier's .names); probs: one probability per index.
+    Returns (type, confidence); confidence is re-scaled over the allowed types only.
+    Falls back to the classifier's own top answer if COCO's class is not in `allowed`.
+    """
+    options = allowed.get(coco_name)
+    idx = [i for i, n in names.items() if options is None or n in options]
+    if not idx:  # classifier knows none of the allowed names -> keep COCO's answer
+        return coco_name, None
+    best = max(idx, key=lambda i: probs[i])
+    total = sum(probs[i] for i in idx)
+    return names[best], (probs[best] / total if total > 0 else None)
 
 
 def _contains(vbox, pbox):
@@ -99,14 +136,24 @@ class ANPRPipeline:
         return out
 
     def classify_type(self, img, v):
-        if self.type_model is None:
-            return v["vehicle"], None
+        """Vehicle type for one box: cls_v1, limited to what fits COCO's class (see ALLOWED_TYPES).
+
+        Returns (type, confidence). Confidence is None when the classifier was not used:
+        no classifier, a box cut off by the image edge, or a COCO class with one possible type.
+        """
+        coco = v["vehicle"]
+        if self.type_model is None or touches_edge(v["box"], img.shape):
+            return coco, None
+        options = ALLOWED_TYPES.get(coco)
+        if options is not None and len(options) == 1:  # bus / motorbike: nothing to split
+            return options[0], None
         x1, y1, x2, y2 = v["box"]
         crop = img[y1:y2, x1:x2]
         if crop.size == 0:
-            return v["vehicle"], None
+            return coco, None
         r = self.type_model.predict(crop, verbose=False)[0]
-        return r.names[int(r.probs.top1)], float(r.probs.top1conf)
+        vtype, conf = pick_type(coco, r.names, r.probs.data.tolist())
+        return vtype, (None if conf is None else float(conf))
 
     def read_plate(self, img, p):
         h, w = img.shape[:2]
